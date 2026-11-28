@@ -1,4 +1,4 @@
-""" Funciones para analizar los resultados de una temporada."""
+"""Funciones para analizar los resultados de una temporada."""
 
 from calculos.puntuacion import (
     VICTORIA,
@@ -6,11 +6,11 @@ from calculos.puntuacion import (
     EMPATE,
     resultado_partida,
     puntos_partida
-    )
+)
 
 
 def contar(resultados: list[str], buscado: str) -> int:
-    """Devuelve el número de apariciones de buscado"""
+    """Devuelve el número de apariciones de buscado."""
     contador: int = 0
     for resultado in resultados:
         if resultado == buscado:
@@ -42,7 +42,7 @@ def puntos_iterativa(resultados: list[str]) -> int:
 
 
 def puntos_recursiva(resultados: list[str], desde: int = 0) -> int:
-    """Delvuelve los puntos totales de la temporada de forma recursiva."""
+    """Devuelve los puntos totales de la temporada de forma recursiva."""
     if desde == len(resultados):
         return 0
 
@@ -64,9 +64,17 @@ def racha_victorias(resultados: list[str]) -> int:
     return mejor_racha
 
 
+def con_victorias(resultados: list[str], jornadas: int) -> list[str]:
+    """Devuelve una nueva lista añadiendo las victorias indicadas."""
+    for i in range(jornadas):
+        resultados = resultados + [VICTORIA]
+    return resultados
+
+
 if __name__ == "__main__":
     assert contar(["V", "D", "V"], "V") == 2
     assert resultados_temporada([3, 1, 2], [1, 1, 4]) == ["V", "E", "D"]
     assert puntos_iterativa(["V", "E", "D", "V"]) == 7
     assert puntos_recursiva(["V", "E", "D", "V"]) == 7
     assert racha_victorias(["V", "V", "D", "V", "V", "V"]) == 3
+    assert con_victorias(["D"], 2) == ["D", "V", "V"]
