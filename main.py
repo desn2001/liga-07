@@ -33,10 +33,12 @@ OBJETIVO_PUNTOS: Final[int] = 30
 
 # CONSTANTES DEL PROGRAMA
 VERSION: Final[str] = "1.0.0"
-AUTOR_A = Final[str] = "Juan Francisco García Díaz"
-AUTOR_B = Final[str] = "Diego Esteban Sánchez Navarro"
+AUTOR_A: Final[str] = "Juan Francisco García Díaz"
+AUTOR_B: Final[str] = "Diego Esteban Sánchez Navarro"
 AUTORES: Final[str] = f"{AUTOR_A} . {AUTOR_B}"
 ANCHO_MENU: Final[int] = 52
+OPCION_MIN: Final[str] = 1
+OPCION_SALIR: Final[str] = 6
 TEMPORADAS_MIN: Final[int] = 1
 TEMPORADAS_MAX: Final[int] = 500
 SIMULAR_MIN: Final[int] = 1
@@ -54,6 +56,7 @@ def registrar(historial: list[str], entrada: str) -> None:
 
 def mostrar_menu() -> None:
     """Muestra el título con el equipo y las opciones del menú."""
+    print("")
     print("=" * ANCHO_MENU)
     print(f" {CODIGO_EQUIPO} · {NOMBRE_EQUIPO} ".center(ANCHO_MENU))
     print("=" * ANCHO_MENU)
@@ -63,6 +66,41 @@ def mostrar_menu() -> None:
     print("4. Simular las próximas jornadas")
     print("5. Historial de la sesión")
     print("6. Salir")
+
+
+def opcion_resumen(resultados: list[str], historial: list[str]) -> None:
+    """Opción 1 que muestra jornadas, victorias, empates, derrotas, 
+    puntos y se guarda en el historial"""
+    jornadas = len(resultados)
+    victorias = contar(resultados, VICTORIA)
+    empates = contar(resultados, EMPATE)
+    derrotas = contar(resultados, DERROTA)
+    puntos = puntos_iterativa(resultados)
+    print(f"Jornadas jugadas --> {jornadas}")
+    print(f"Victorias: {victorias} --> {porcentaje(victorias, jornadas)}%")
+    print(f"Empates: {empates} --> {porcentaje(empates, jornadas)}%")
+    print(f"Derrotas: {derrotas} --> {porcentaje(derrotas, jornadas)}%")
+    print(f"Puntos de liga: {puntos}")
+    registrar(historial, f"Resumen: {puntos} puntos")
+
+
+def opcion_jornadas(resultados: list[str], historial: list[str]) -> None:
+    """Opción 2 mostramos una línea por jornada con marcador, 
+    resultado y puntos. También se muestra la racha más larga
+    al final y luego guardamos en el historial"""
+    #Formato para que quede recto cuando lo mostremos
+    print(f"{'Jornada':>7} {'Marcador':>8} {'Resultado':>9} {'Puntos':>6}")
+    acumulados = 0
+    for jornada, resultado in enumerate(resultados, start =1):
+        favor = GOLES_FAVOR[jornada - 1]
+        contra = GOLES_CONTRA[jornada - 1]
+        acumulados = acumulados + puntos_partida(resultado)
+        marcador = f"{favor}-{contra}"
+        print(f"{jornada:>7} {marcador:>8} {resultado:>9} {acumulados:>6}")
+    racha = racha_victorias(resultados)
+    print("")
+    print(f"*La racha más larga de victorias es de {racha} seguidas*")
+    registrar(historial, f"Jornada a jornada: racha de {racha}")
 
 
 def opcion_comparar(resultados: list[str], historial: list[str]) -> None:
@@ -113,3 +151,47 @@ def opcion_simular(resultados: list[str], historial: list[str]) -> None:
     registrar(
         historial, f"Simulación de {jornadas} victorias: {puntos_simulados}"
     )
+
+
+def opcion_historial(resultados: list[str], historial: list[str]) -> None:
+    """Opcion 5 que muestra el historial con todo lo que hemos ido
+    guardando en el resto de opciones"""
+    if not historial:
+        print("Todavía no has usado ninguna opción.")
+        return
+    for numero, entrada in enumerate(historial, start=1):
+        print(f"{numero}. {entrada}")
+
+
+def main() -> None:
+    """FUnción main para mostrar el menú y con sun switch para
+    poder seleccionar la opción que queramos o salir
+    Aquí es donde se crea el historial que vamos a rellenar"""
+    resultados = resultados_temporada(GOLES_FAVOR, GOLES_CONTRA)
+    historial: list[str] = []
+    print(f"Gestor de temporada {VERSION} · {AUTORES}")
+    try:
+        while True:
+            mostrar_menu()
+            opcion = pedir_entero("Opción: ", OPCION_MIN, OPCION_SALIR)
+            print("")
+            match opcion:
+                case 1:
+                    opcion_resumen(resultados, historial)
+                case 2:
+                    opcion_jornadas(resultados, historial)
+                case 3:
+                    opcion_comparar(resultados, historial)
+                case 4:
+                    opcion_simular(resultados, historial)
+                case 5:
+                    opcion_historial(resultados, historial)
+                case 6:
+                    print("Hasta pronto.")
+                    break
+    except (KeyboardInterrupt, EOFError):
+        print("\nPrograma interrumpido. Hasta pronto.")
+
+
+if __name__ == "__main__":
+    main()
