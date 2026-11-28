@@ -25,11 +25,11 @@ from calculos.temporada import (
 from entrada import pedir_entero
 
 # DATOS DE EJEMPLO DEL PDF
-CODIGO_EQUIPO: Final[str] = "LIGA-00"
-NOMBRE_EQUIPO: Final[str] = "Dragones del Almanzora"
-GOLES_FAVOR: Final[list[int]] = [3, 1, 2, 0, 4, 2, 1, 3, 2, 0, 5, 1]
-GOLES_CONTRA: Final[list[int]] = [1, 1, 3, 2, 0, 2, 0, 1, 1, 1, 2, 1]
-OBJETIVO_PUNTOS: Final[int] = 30
+CODIGO_EQUIPO: Final[str] = "LIGA-07"
+NOMBRE_EQUIPO: Final[str] = "Búhos del Castillo"
+GOLES_FAVOR: Final[list[int]] = [5, 5, 2, 4, 2, 3, 4, 1, 4, 1, 1, 3]
+GOLES_CONTRA: Final[list[int]] = [0, 0, 3, 0, 0, 2, 3, 1, 0, 1, 1, 0]
+OBJETIVO_PUNTOS: Final[int] = 32
 
 # CONSTANTES DEL PROGRAMA
 VERSION: Final[str] = "1.0.0"
