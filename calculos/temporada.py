@@ -1,14 +1,31 @@
-""" Funcion para analizar los resultados de una temporada"""
+""" Funciones para analizar los resultados de una temporada."""
+
+from calculos.puntuacion import resultado_partida
 
 
 def contar(resultados: list[str], buscado: str) -> int:
-    """Devuelve el numero de aparaciones de buscado"""
-    contador : int = 0
+    """Devuelve el número de apariciones de buscado"""
+    contador: int = 0
     for resultado in resultados:
         if resultado == buscado:
             contador += 1
     return contador
 
 
+def resultados_temporada(favor: list[int], contra: list[int]) -> list[str]:
+    """Devuelve los resultados de todas las jornadas.
+
+    Lanza ValueError si las listas tienen distinta longitud.
+    """
+    if len(favor) != len(contra):
+        raise ValueError("Las listas tienen distinta longitud.")
+    resultados: list[str] = []
+    for i in range(len(favor)):
+        resultado: str = resultado_partida(favor[i], contra[i])
+        resultados.append(resultado)
+    return resultados
+
+
 if __name__ == "__main__":
     assert contar(["V", "D", "V"], "V") == 2
+    assert resultados_temporada([3, 1, 2], [1, 1, 4]) == ["V", "E", "D"]
