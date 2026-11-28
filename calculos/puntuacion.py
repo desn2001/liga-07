@@ -1,27 +1,35 @@
 """ FUNCIONES PARA ANALIZAR LA PUNTUACIÓN"""
+from typing import Final
+
+VICTORIA: Final[str] = "V"
+EMPATE: Final[str] = "E"
+DERROTA: Final[str] = "D"
+PUNTOS_VICTORIA: Final[int] = 3
+PUNTOS_EMPATE: Final[int] = 1
+PUNTOS_DERROTA: Final[int] = 0
 
 def resultado_partida(favor:int, contra:int)-> str:
     """Devuelve V, D o R según los resultados o 
     ValueError si favor o contra son negativos"""
     if favor <0 or contra<0:
-        raise ValueError("Los resultados no pueden ser negativos")
+        raise ValueError("Los goles no pueden ser negativos")
     if favor > contra:
-        return "V"
+        return VICTORIA
     elif contra > favor:
-        return "D"
+        return DERROTA
     else:
-        return "E"
+        return EMPATE
     
     
 def puntos_partida(resultado:str)-> int:
-    if resultado not in {"V", "D", "E"}:
+    if resultado not in {VICTORIA, DERROTA, EMPATE}:
         raise ValueError("No es un resultado")
-    if resultado == "V":
-        return 3
-    elif resultado == "D":
-        return 0
+    if resultado == VICTORIA:
+        return PUNTOS_VICTORIA
+    elif resultado == DERROTA:
+        return PUNTOS_DERROTA
     else:
-        return 1
+        return PUNTOS_EMPATE
 
 def porcentaje(parte: int, total: int) -> float:
     """Devuelve que porcentaje es parte de total
@@ -35,7 +43,9 @@ def porcentaje(parte: int, total: int) -> float:
     
 
 if __name__ == "__main__":
-    assert resultado_partida(3,1) == "V"
+    assert resultado_partida(3,1) == VICTORIA
+    assert resultado_partida(1,1) == EMPATE
+    assert resultado_partida(1,2) == DERROTA
     
     try:
         resultado_partida(-1, 0)
@@ -43,7 +53,9 @@ if __name__ == "__main__":
     except ValueError:
         pass
     
-    assert puntos_partida("E") == 1
+    assert puntos_partida(EMPATE) == PUNTOS_EMPATE
+    assert puntos_partida(VICTORIA) == PUNTOS_VICTORIA
+    assert puntos_partida(DERROTA) == PUNTOS_DERROTA
     
     try:
         puntos_partida("X")
