@@ -1,8 +1,8 @@
-"""Este es el MAIN de la aplicación, aquí mostraremos el Menu 
+"""Este es el MAIN de la aplicación, aquí mostraremos el Menu
 que llamará a las funciones que se han hecho en puntuacion.py
 y temporada.py"""
 
-#IMPORTS NECESARIOS
+# IMPORTS NECESARIOS
 from typing import Final
 
 from calculos.puntuacion import (
@@ -24,7 +24,7 @@ from calculos.temporada import (
 
 from entrada import pedir_entero
 
-#DATOS DE EJEMPLO DEL PDF
+# DATOS DE EJEMPLO DEL PDF
 CODIGO_EQUIPO: Final[str] = "LIGA-00"
 NOMBRE_EQUIPO: Final[str] = "Dragones del Almanzora"
 GOLES_FAVOR: Final[list[int]] = [3, 1, 2, 0, 4, 2, 1, 3, 2, 0, 5, 1]
@@ -43,7 +43,6 @@ TEMPORADAS_MIN: Final[int] = 1
 TEMPORADAS_MAX: Final[int] = 500
 SIMULAR_MIN: Final[int] = 1
 SIMULAR_MAX: Final[int] = 20
-
 
 
 def registrar(historial: list[str], entrada: str) -> None:
@@ -69,7 +68,7 @@ def mostrar_menu() -> None:
 
 
 def opcion_resumen(resultados: list[str], historial: list[str]) -> None:
-    """Opción 1 que muestra jornadas, victorias, empates, derrotas, 
+    """Opción 1 que muestra jornadas, victorias, empates, derrotas,
     puntos y se guarda en el historial"""
     jornadas = len(resultados)
     victorias = contar(resultados, VICTORIA)
@@ -85,13 +84,13 @@ def opcion_resumen(resultados: list[str], historial: list[str]) -> None:
 
 
 def opcion_jornadas(resultados: list[str], historial: list[str]) -> None:
-    """Opción 2 mostramos una línea por jornada con marcador, 
+    """Opción 2 mostramos una línea por jornada con marcador,
     resultado y puntos. También se muestra la racha más larga
     al final y luego guardamos en el historial"""
-    #Formato para que quede recto cuando lo mostremos
+    # Formato para que quede recto cuando lo mostremos
     print(f"{'Jornada':>7} {'Marcador':>8} {'Resultado':>9} {'Puntos':>6}")
     acumulados = 0
-    for jornada, resultado in enumerate(resultados, start =1):
+    for jornada, resultado in enumerate(resultados, start=1):
         favor = GOLES_FAVOR[jornada - 1]
         contra = GOLES_CONTRA[jornada - 1]
         acumulados = acumulados + puntos_partida(resultado)

@@ -68,6 +68,7 @@ def con_victorias(resultados: list[str], jornadas: int) -> list[str]:
     """Devuelve una nueva lista añadiendo las victorias indicadas."""
     for i in range(jornadas):
         resultados = resultados + [VICTORIA]
+        # resultados.append(VICTORIA)
     return resultados
 
 

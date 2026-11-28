@@ -45,7 +45,7 @@ def test_puntos_recursiva() -> None:
         puntos_recursiva"""
     assert puntos_recursiva(["V", "E", "D", "V"]) == 7
     assert puntos_recursiva([]) == 0
-    
+
 
 def test_puntos_recursiva_error() -> None:
     """Comprobamos la excepción en la funcion
@@ -54,11 +54,11 @@ def test_puntos_recursiva_error() -> None:
     for _ in range(5000):
         resultados.append("V")
     with pytest.raises(RecursionError):
-        puntos_recursiva(resultados) 
+        puntos_recursiva(resultados)
 
 
 def test_iterativa_y_recursiva_dan_lo_mismo() -> None:
-    """Comprobamos que las funciones recursiva e 
+    """Comprobamos que las funciones recursiva e
     iterativa devuelven el mismo resultado"""
     resultados = ["V", "E", "D", "V", "V", "E"]
     assert puntos_iterativa(resultados) == puntos_recursiva(resultados)
@@ -70,7 +70,7 @@ def test_racha_victorias() -> None:
     assert racha_victorias(["V", "V", "D", "V", "V", "V"]) == 3
     assert racha_victorias(["D", "E"]) == 0
     assert racha_victorias([]) == 0
-    
+
 
 def test_con_victorias() -> None:
     """Comprobamos los resultados en la función

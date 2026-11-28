@@ -4,7 +4,7 @@
 import pytest
 
 
-from calculos.puntuacion import(
+from calculos.puntuacion import (
     resultado_partida,
     puntos_partida,
     porcentaje,
