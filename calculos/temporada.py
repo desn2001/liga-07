@@ -35,7 +35,17 @@ def puntos_iterativa(resultados: list[str]) -> int:
     return puntos
 
 
+def puntos_recursiva(resultados: list[str], desde: int = 0) -> int:
+    """Delvuelve los puntos totales de la temporada de forma recursiva."""
+    if desde == len(resultados):
+        return 0
+
+    puntos: int = puntos_partida(resultados[desde])
+    return puntos + puntos_recursiva(resultados, desde + 1)
+
+
 if __name__ == "__main__":
     assert contar(["V", "D", "V"], "V") == 2
     assert resultados_temporada([3, 1, 2], [1, 1, 4]) == ["V", "E", "D"]
     assert puntos_iterativa(["V", "E", "D", "V"]) == 7
+    assert puntos_recursiva(["V", "E", "D", "V"]) == 7
