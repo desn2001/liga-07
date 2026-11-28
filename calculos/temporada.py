@@ -1,6 +1,12 @@
 """ Funciones para analizar los resultados de una temporada."""
 
-from calculos.puntuacion import resultado_partida, puntos_partida
+from calculos.puntuacion import (
+    VICTORIA,
+    DERROTA,
+    EMPATE,
+    resultado_partida,
+    puntos_partida
+    )
 
 
 def contar(resultados: list[str], buscado: str) -> int:
@@ -44,8 +50,23 @@ def puntos_recursiva(resultados: list[str], desde: int = 0) -> int:
     return puntos + puntos_recursiva(resultados, desde + 1)
 
 
+def racha_victorias(resultados: list[str]) -> int:
+    """Devuelve la mayor racha de victorias consecutivas."""
+    racha_actual: int = 0
+    mejor_racha: int = 0
+    for resultado in resultados:
+        if resultado == VICTORIA:
+            racha_actual += 1
+        if racha_actual > mejor_racha:
+            mejor_racha = racha_actual
+        if resultado == DERROTA or resultado == EMPATE:
+            racha_actual = 0
+    return mejor_racha
+
+
 if __name__ == "__main__":
     assert contar(["V", "D", "V"], "V") == 2
     assert resultados_temporada([3, 1, 2], [1, 1, 4]) == ["V", "E", "D"]
     assert puntos_iterativa(["V", "E", "D", "V"]) == 7
     assert puntos_recursiva(["V", "E", "D", "V"]) == 7
+    assert racha_victorias(["V", "V", "D", "V", "V", "V"]) == 3
