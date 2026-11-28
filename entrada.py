@@ -16,6 +16,6 @@ def pedir_entero(mensaje: str, minimo: int, maximo: int) -> int:
             continue
         if numero < minimo or numero > maximo:
             print(f"El número tiene que estar entre {minimo}"
-                  + f" y {maximo}")
+                + f" y {maximo}")
             continue
         return numero
