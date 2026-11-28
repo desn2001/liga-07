@@ -1,6 +1,6 @@
 """ Funciones para analizar los resultados de una temporada."""
 
-from calculos.puntuacion import resultado_partida
+from calculos.puntuacion import resultado_partida, puntos_partida
 
 
 def contar(resultados: list[str], buscado: str) -> int:
@@ -26,6 +26,16 @@ def resultados_temporada(favor: list[int], contra: list[int]) -> list[str]:
     return resultados
 
 
+def puntos_iterativa(resultados: list[str]) -> int:
+    """Devuelve los puntos totales de la temporada de forma iterativa."""
+    puntos: int = 0
+    for resultado in resultados:
+        puntos_obtenidos: int = puntos_partida(resultado)
+        puntos += puntos_obtenidos
+    return puntos
+
+
 if __name__ == "__main__":
     assert contar(["V", "D", "V"], "V") == 2
     assert resultados_temporada([3, 1, 2], [1, 1, 4]) == ["V", "E", "D"]
+    assert puntos_iterativa(["V", "E", "D", "V"]) == 7
